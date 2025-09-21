@@ -4,10 +4,12 @@
 #include <iomanip>
 
 void Printmenu() { //skriver ut texten för menyn
-    std::cout << "Welcome2 to our Temperature converter." << std::endl;
-    std::cout << "1. Celsius to Fahrenheit. " << std::endl;
-    std::cout << "2. Fahrenheit to Celsius. " << std::endl;
-    std::cout << "3. Quit. " << std::endl;
+    std::cout << "Welcome2 to our Temperature converter.\n";
+    std::cout << "1. Celsius to Fahrenheit. \n";
+    std::cout << "2. Fahrenheit to Celsius. \n";
+    std::cout << "3. Celsius to Kelvin. \n";
+    std::cout << "4. Kelvin to Celsius. \n";
+    std::cout << "5. Quit. \n";
     std::cout << "What would you like to do? ";
 }
 
@@ -24,7 +26,7 @@ int Menuchoice() { // funktion för att validera de olika valen i menyn
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             std::cout << "Try again, options between 1-3" << std::endl;
         }
-        else if (choice < 1 || choice > 3) {
+        else if (choice < 1 || choice > 5) {
             // Fel intervall
             std::cout << "Invalid choice. Try again 1-3" << std::endl;
         }
