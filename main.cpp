@@ -37,90 +37,58 @@ int Menuchoice() { // funktion för att validera de olika valen i menyn
     }
 }
 
-float CtoF(float C) { // funktion för Celsius till Fahrenheit
-    return (C*9/5)+32;
-}
-float ConvertCtoF() { // funktion inmatning Celsius
-    float tempC;
+double ReadNumberInRange(const std::string& promt, double min, double max) {
+
+    double input;
     while (true) {
-        std::cout << "Input a temperature in Celsius between -50 and 300: ";
-        std::cin >> tempC;
+        std::cout << promt;
+        std::cin >> input;
         if (!std::cin) {
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
-            std::cout << "Only numbers, try again." << std::endl;
-        } else if (tempC < -50 || tempC > 300) {
-            std::cout << "Please keep the Temperature between -50 and 300." << std::endl;
-        }else {
-            return CtoF(tempC);
+            std::cout << "Only numbers please try again." << std::endl;
+        }else if (input < min || input > max) {
+            std::cout << " Please keep the value between " << min << " and " << max << "\n";
+        } else {
+            return input;
         }
     }
 }
 
 
+float CtoF(float C) { // funktion för Celsius till Fahrenheit
+    return (C*9.0/5.0)+32.0;
+}
+float ConvertCtoF() {
+    float tempC = ReadNumberInRange("Input C between -50 and 300: ", -50,300);
+    return CtoF(tempC);
+}
+
 float FtoC(float F) { //funktion för Fahrenheit till Celsius
-    return (F - 32)*5/9;
+    return (F - 32.0)*5.0/9.0;
 }
 
 float ConvertFtoC() {
-    float tempF;
-    while (true) {
-        std::cout << "Input a temperature in Fahrenheit between -58 and 572: "; // funktion inmatning Fahrenheit
-        std::cin >> tempF;
-        if (!std::cin) {
-                std::cin.clear();
-                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-                std::cout << "Only numbers, Try again." << std::endl;
-        } else if (tempF < -58 || tempF > 572) {
-            std::cout << "Please keep the temperature between -58 and 572." << std::endl;
-        } else {
-            return FtoC(tempF);
-        }
-
-    }
+    float tempF = ReadNumberInRange("Input a temperature in F between -58 and 572: ", -58, 572);
+    return FtoC(tempF);
 }
 
-float CtoK(float C) {
+float CtoK(float C) { //konvertera Celsius till Kelvin
     return C+273.15;
 }
 
 float ConvertCtoK() {
-    float tempC;
-    while (true) {
-        std::cout << "Input a temperature in Celsius between -50 and 300: ";
-        std::cin >> tempC;
-        if (!std::cin) {
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
-            std::cout << "Only numbers, Please try again." << std::endl;
-        }else if (tempC < -50 || tempC > 300) {
-            std::cout << "Please keep the temperature between -50 and 300.\n";
-        }else {
-            return CtoK(tempC);
-        }
-
-    }
+    float tempC = ReadNumberInRange("Input a temperaure in C between -50 and 300: ", -50, 300);
+    return CtoK(tempC);
 }
 
-float KtoC(float K) {
+float KtoC(float K) { //konvertera Kelvin till Celsius
     return K-273.15;
 }
 
 float ConvertKtoC() {
-    float tempK;
-    while (true) {
-        std::cout << "Input a temperature in Kelvin between 223 and 573:";
-        std::cin >> tempK;
-        if (!std::cin) {
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
-            std::cout << "Only numbers, please try again." << std::endl;
-        }else if (tempK < 223 || tempK > 573) {
-            std::cout << "Please keep the number between 223 and 573" << std::endl;
-        }else {
-            return KtoC(tempK);
-        }
-    }
+    float tempK = ReadNumberInRange("Input a temperature in K between 223.15 and 573.15: ", 223.15, 573.15);
+    return KtoC(tempK);
 }
 
 bool YesNo(){ // funktion för om man vill köra om programmet
@@ -155,21 +123,21 @@ int main() {
         if (choice == 1) {
             float Fahrenheit;
             Fahrenheit = ConvertCtoF();
-            std::cout <<  Fahrenheit << " " << " is the temperature in Fahrenheit\n";
+            std::cout <<  Fahrenheit << " " << "  is the temperature in Fahrenheit\n";
 
         } else if (choice == 2) {
             float Celsius;
             Celsius = ConvertFtoC();
-            std::cout <<  Celsius << " " << "is the temperature in Celsius.\n";
+            std::cout <<  Celsius << " " << "  is the temperature in Celsius.\n";
 
         } else if (choice == 3) {
             float Kelvin;
             Kelvin = ConvertCtoK();
-            std::cout << Kelvin << "is the temperature in Kelvin\n";
+            std::cout << Kelvin << "  is the temperature in Kelvin\n";
         }else if (choice == 4) {
             float Celsius;
             Celsius = ConvertKtoC();
-            std::cout << Celsius << "is the temperature in Celsius\n";
+            std::cout << Celsius << "  is the temperature in Celsius\n";
         }else if (choice == 5) {
             return 0;
         }
