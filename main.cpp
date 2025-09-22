@@ -24,11 +24,11 @@ int Menuchoice() { // funktion för att validera de olika valen i menyn
             // Ogiltig inmatning (ex: bokstäver)
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            std::cout << "Try again, options between 1-3" << std::endl;
+            std::cout << "Try again, options between 1-5" << std::endl;
         }
         else if (choice < 1 || choice > 5) {
             // Fel intervall
-            std::cout << "Invalid choice. Try again 1-3" << std::endl;
+            std::cout << "Invalid choice. Try again 1-5" << std::endl;
         }
         else {
             // Här vet vi att valet är giltigt
@@ -40,10 +40,10 @@ int Menuchoice() { // funktion för att validera de olika valen i menyn
 float CtoF(float C) { // funktion för Celsius till Fahrenheit
     return (C*9/5)+32;
 }
-float ConvertToF() { // funktion inmatning Celsius
+float ConvertCtoF() { // funktion inmatning Celsius
     float tempC;
     while (true) {
-        std::cout << "Input a temperature in Celsius: ";
+        std::cout << "Input a temperature in Celsius between -50 and 300: ";
         std::cin >> tempC;
         if (!std::cin) {
             std::cin.clear();
@@ -62,10 +62,10 @@ float FtoC(float F) { //funktion för Fahrenheit till Celsius
     return (F - 32)*5/9;
 }
 
-float ConvertToC() {
+float ConvertFtoC() {
     float tempF;
     while (true) {
-        std::cout << "Input a temperature in Fahrenheit: "; // funktion inmatning Fahrenheit
+        std::cout << "Input a temperature in Fahrenheit between -58 and 572: "; // funktion inmatning Fahrenheit
         std::cin >> tempF;
         if (!std::cin) {
                 std::cin.clear();
@@ -77,6 +77,49 @@ float ConvertToC() {
             return FtoC(tempF);
         }
 
+    }
+}
+
+float CtoK(float C) {
+    return C+273.15;
+}
+
+float ConvertCtoK() {
+    float tempC;
+    while (true) {
+        std::cout << "Input a temperature in Celsius between -50 and 300: ";
+        std::cin >> tempC;
+        if (!std::cin) {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
+            std::cout << "Only numbers, Please try again." << std::endl;
+        }else if (tempC < -50 || tempC > 300) {
+            std::cout << "Please keep the temperature between -50 and 300.\n";
+        }else {
+            return CtoK(tempC);
+        }
+
+    }
+}
+
+float KtoC(float K) {
+    return K-273.15;
+}
+
+float ConvertKtoC() {
+    float tempK;
+    while (true) {
+        std::cout << "Input a temperature in Kelvin between 223 and 573:";
+        std::cin >> tempK;
+        if (!std::cin) {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
+            std::cout << "Only numbers, please try again." << std::endl;
+        }else if (tempK < 223 || tempK > 573) {
+            std::cout << "Please keep the number between 223 and 573" << std::endl;
+        }else {
+            return KtoC(tempK);
+        }
     }
 }
 
@@ -111,15 +154,23 @@ int main() {
 
         if (choice == 1) {
             float Fahrenheit;
-            Fahrenheit = ConvertToF();
-            std::cout <<  Fahrenheit << " " << "is the temperature in Fahrenheit" << std::endl;
+            Fahrenheit = ConvertCtoF();
+            std::cout <<  Fahrenheit << " " << " is the temperature in Fahrenheit\n";
 
         } else if (choice == 2) {
             float Celsius;
-            Celsius = ConvertToC();
-            std::cout <<  Celsius << " " << "is the temperature in Celsius." << std::endl;
+            Celsius = ConvertFtoC();
+            std::cout <<  Celsius << " " << "is the temperature in Celsius.\n";
 
         } else if (choice == 3) {
+            float Kelvin;
+            Kelvin = ConvertCtoK();
+            std::cout << Kelvin << "is the temperature in Kelvin\n";
+        }else if (choice == 4) {
+            float Celsius;
+            Celsius = ConvertKtoC();
+            std::cout << Celsius << "is the temperature in Celsius\n";
+        }else if (choice == 5) {
             return 0;
         }
 
